@@ -1,0 +1,5 @@
+O baseline foi construído usando a média móvel dos últimos três meses de vendas de cada variante da Bússola de Bordo 702. A previsão de cada mês é calculada com base nesses três valores anteriores. Depois de gerar a previsão, ela passa a ser usada como parte do histórico para calcular a previsão do mês seguinte.
+
+Para evitar data leakage, usei somente os dados até dezembro de 2025 para iniciar as previsões. Os valores reais de janeiro, fevereiro e março de 2026 ficaram separados e foram usados apenas na avaliação do modelo. Além disso, janeiro não usa o valor real para prever fevereiro, e fevereiro também não usa o valor real para prever março. Dessa forma, a previsão simula uma situação em que os dados futuros ainda não estão disponíveis.
+
+Uma limitação desse modelo é que ele considera apenas os três meses anteriores. Com isso, não consegue identificar tendências ou possíveis padrões sazonais nas vendas. Se houver uma mudança forte na demanda, a previsão pode demorar para acompanhar esse comportamento.

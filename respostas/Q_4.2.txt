@@ -1,0 +1,5 @@
+Para chegar às categorias mais vendidas, segui o relacionamento entre as tabelas orders, order_items, product_variants e products. A partir dos pedidos, usei o order_id para identificar os itens de cada venda, depois o product_variant_id para chegar à variação do produto e o product_id para chegar ao produto e identificar seu category_id.
+
+Para definir os clientes elegíveis, calculei a quantidade de categorias distintas compradas por cada customer_id usando COUNT(DISTINCT category_id). Depois filtrei apenas os clientes que possuíam diversidade igual ou superior a 13 categorias. Entre eles, ordenei pelo ticket médio de forma decrescente e usei o customer_id em ordem crescente como critério de desempate, selecionando os 10 primeiros.
+
+Por fim, utilizei esses 10 clientes como base para analisar os itens comprados. Fiz novamente o relacionamento entre pedidos, itens, variações e produtos e somei a coluna quantity agrupando por categoria. Dessa forma, a quantidade de itens considera somente as compras dos 10 clientes selecionados. A categoria com o maior resultado no SUM(quantity) foi considerada a mais vendida dentro desse grupo.

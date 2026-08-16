@@ -1,0 +1,3 @@
+A tabela de datas é necessária porque a tabela orders só possui registros nos dias em que ocorreram vendas. Se fizermos o agrupamento diretamente nela, os dias em que a loja abriu, mas não vendeu nada, ficam de fora. Com o calendário, todos os dias do período entram na análise e os dias sem vendas podem ser considerados como zero.
+
+Ignorar esses dias faria a média ficar maior do que a realidade, principalmente em dias da semana com muitas ocorrências sem vendas. Considerando os zeros, a média representa o desempenho de todos os dias daquele período, permitindo uma comparação mais justa entre os dias da semana.
